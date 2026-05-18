@@ -7,28 +7,33 @@ now.toLocaleTimeString("id-ID")
 setInterval(updateClock,1000)
 
 
-// HIJRIYAH
-function hijriDate(){
+// TANGGAL BIASA
+function tanggalSekarang(){
+
 const today = new Date()
 
-const hijri = new Intl.DateTimeFormat(
-'id-TN-u-ca-islamic',
-{day:'numeric',month:'long',year:'numeric'}
-).format(today)
+const tanggal = today.toLocaleDateString("id-ID",{
+weekday:"long",
+day:"numeric",
+month:"long",
+year:"numeric"
+})
 
-document.getElementById("hijri-date").innerHTML =
-"Tanggal Hijriyah : " + hijri
+document.getElementById("tanggal").innerHTML =
+tanggal
+
 }
-hijriDate()
+
+tanggalSekarang()
 
 
-// JADWAL JUMAT MEI
+// DATA KHOTIB & MUADZIN
 const khotib = [
 "Ustadz Humam",
 "Ustadz Syifa",
 "Ustadz Arya",
 "Ustadz Humam",
-"Ustadz Arya"
+"Ustadz Syifa"
 ];
 
 const muajin = [
@@ -39,19 +44,24 @@ const muajin = [
 "Sarwani"
 ];
 
-function generateJumatMei(){
+// GENERATE JADWAL JUMAT OTOMATIS
+function generateJumatOtomatis(){
 
 const tbody = document.getElementById("jadwalJumat")
 tbody.innerHTML = ""
 
-const tahun = 2026
-const bulan = 4
+const sekarang = new Date()
+
+const tahun = sekarang.getFullYear()
+const bulan = sekarang.getMonth()
 
 let tanggal = new Date(tahun, bulan, 1)
+
 let index = 0
 
 while(tanggal.getMonth() === bulan){
 
+// 5 = Jumat
 if(tanggal.getDay() === 5){
 
 const row = `
@@ -62,23 +72,26 @@ day:"numeric",
 month:"long",
 year:"numeric"
 })}</td>
+
 <td>${khotib[index] || "-"}</td>
+
 <td>${muajin[index] || "-"}</td>
 </tr>
 `
 
 tbody.innerHTML += row
+
 index++
 }
 
 tanggal.setDate(tanggal.getDate()+1)
-}
 
 }
 
-generateJumatMei()
+}
 
-
+// JALANKAN
+generateJumatOtomatis()
 // ADZAN
 const adzan = document.getElementById("adzanAudio")
 
@@ -111,3 +124,4 @@ alert("Waktu Adzan " + waktu.nama)
 }
 
 setInterval(cekAdzan,1000)
+
